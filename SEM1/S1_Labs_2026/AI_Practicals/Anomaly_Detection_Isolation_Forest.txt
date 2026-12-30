@@ -1,0 +1,12 @@
+from sklearn.ensemble import IsolationForest
+import numpy as np
+
+# Simulated daily request counts; the final two values are unusually high.
+requests = np.array([[42], [45], [39], [51], [48], [44], [160], [175]])
+model = IsolationForest(contamination=0.25, random_state=7)
+labels = model.fit_predict(requests)
+scores = model.decision_function(requests)
+
+for count, label, score in zip(requests.ravel(), labels, scores):
+    status = "Anomaly" if label == -1 else "Normal"
+    print(f"{count:>3} requests: {status} (score={score:.3f})")

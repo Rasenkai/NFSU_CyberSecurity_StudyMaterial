@@ -1,0 +1,21 @@
+def encrypt(text, key):
+    out = ""
+    for ch in text:
+        if ch.isalpha():
+            base = ord('A') if ch.isupper() else ord('a')
+            out += chr((ord(ch) - base + key) % 26 + base)
+        else:
+            out += ch
+    return out
+
+def decrypt(text, key):
+    return encrypt(text, -key)
+
+plain = input("Plaintext: ")
+key = int(input("Key (0-25): "))
+cipher = encrypt(plain, key)
+print("Ciphertext:", cipher)
+print("Decrypted:", decrypt(cipher, key))
+print("Brute-force results:")
+for k in range(26):
+    print("Key", k, ":", decrypt(cipher, k))

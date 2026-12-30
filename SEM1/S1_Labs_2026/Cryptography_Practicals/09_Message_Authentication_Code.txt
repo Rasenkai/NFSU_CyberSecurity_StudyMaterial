@@ -1,0 +1,13 @@
+import hmac, hashlib
+
+key = input("Shared secret key: ").encode()
+message = input("Original message: ").encode()
+received = input("Received message (blank = unchanged): ").encode()
+if not received:
+    received = message
+
+mac1 = hmac.new(key, message, hashlib.sha256).hexdigest()
+mac2 = hmac.new(key, received, hashlib.sha256).hexdigest()
+print("Generated MAC:", mac1)
+print("Received MAC:", mac2)
+print("Authentic and unchanged:", hmac.compare_digest(mac1, mac2))

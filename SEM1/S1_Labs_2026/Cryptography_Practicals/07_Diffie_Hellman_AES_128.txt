@@ -1,0 +1,20 @@
+import secrets, hashlib
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import pad, unpad
+
+# Small parameters for classroom demonstration only.
+p, g = 23, 5
+a = secrets.randbelow(p - 2) + 1
+b = secrets.randbelow(p - 2) + 1
+A, B = pow(g, a, p), pow(g, b, p)
+shared_a, shared_b = pow(B, a, p), pow(A, b, p)
+print("Shared secrets match:", shared_a == shared_b)
+
+key = hashlib.sha256(str(shared_a).encode()).digest()[:16]
+message = b"Hello from Alice to Bob"
+cipher = AES.new(key, AES.MODE_CBC)
+encrypted = cipher.iv + cipher.encrypt(pad(message, AES.block_size))
+iv, data = encrypted[:16], encrypted[16:]
+plain = unpad(AES.new(key, AES.MODE_CBC, iv).decrypt(data), AES.block_size)
+print("Encrypted:", encrypted.hex())
+print("Decrypted:", plain.decode())

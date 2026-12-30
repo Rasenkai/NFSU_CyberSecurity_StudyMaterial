@@ -1,0 +1,18 @@
+# Simplified teaching illustration only; NOT a secure or standards-compliant IBE scheme.
+# Real pairing-based IBE requires a complete scheme and a pairing-capable library.
+import hashlib
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import pad, unpad
+
+master = input("Trusted authority master secret: ").encode()
+identity = input("Recipient email identity: ").strip().lower().encode()
+message = input("Message: ").encode()
+
+# Demonstrates identity-associated key derivation, not real IBE key extraction.
+key = hashlib.sha256(master + b"|" + identity).digest()[:16]
+cipher = AES.new(key, AES.MODE_CBC)
+encrypted = cipher.iv + cipher.encrypt(pad(message, AES.block_size))
+iv, data = encrypted[:16], encrypted[16:]
+recovered = unpad(AES.new(key, AES.MODE_CBC, iv).decrypt(data), AES.block_size)
+print("Encrypted:", encrypted.hex())
+print("Decrypted:", recovered.decode())

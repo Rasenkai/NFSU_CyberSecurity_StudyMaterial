@@ -1,0 +1,15 @@
+from sympy import gcd, primerange, mod_inverse
+
+a, b = 48, 18
+print("GCD:", gcd(a, b))
+
+def euclidean_gcd(x, y):
+    while y:
+        x, y = y, x % y
+    return x
+
+print("Euclidean GCD:", euclidean_gcd(a, b))
+print("Primes below 30:", list(primerange(1, 30)))
+print("Inverse of 7 modulo 26:", mod_inverse(7, 26))
+print("Modular addition:", (17 + 12) % 26)
+print("Modular multiplication:", (7 * 9) % 26)

@@ -1,0 +1,33 @@
+from PIL import Image
+
+def encode(src, message, dst):
+    img = Image.open(src).convert("RGB")
+    pixels = list(img.getdata())
+    bits = ''.join(f'{b:08b}' for b in message.encode()) + '00000000'
+    if len(bits) > len(pixels) * 3:
+        raise ValueError("Message too large for image")
+    result, i = [], 0
+    for pixel in pixels:
+        channels = list(pixel)
+        for j in range(3):
+            if i < len(bits):
+                channels[j] = (channels[j] & 254) | int(bits[i])
+                i += 1
+        result.append(tuple(channels))
+    img.putdata(result)
+    img.save(dst, "PNG")
+
+def decode(path):
+    img = Image.open(path).convert("RGB")
+    bits = ''.join(str(c & 1) for px in img.getdata() for c in px)
+    data = bytearray()
+    for i in range(0, len(bits) - 7, 8):
+        value = int(bits[i:i+8], 2)
+        if value == 0:
+            break
+        data.append(value)
+    return data.decode(errors="replace")
+
+secret = input("Secret message: ")
+encode("cover.png", secret, "stego.png")
+print("Extracted message:", decode("stego.png"))

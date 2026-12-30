@@ -1,0 +1,19 @@
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
+
+X, y = make_classification(n_samples=240, n_features=8, n_informative=5,
+                           weights=[0.6, 0.4], random_state=13)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, stratify=y, random_state=13
+)
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+model.fit(X_train, y_train)
+predicted = model.predict(X_test)
+probability = model.predict_proba(X_test)[:, 1]
+print("Confusion matrix:\n", confusion_matrix(y_test, predicted))
+print(classification_report(y_test, predicted, target_names=["Normal", "Threat"]))
+print("ROC-AUC:", round(roc_auc_score(y_test, probability), 3))

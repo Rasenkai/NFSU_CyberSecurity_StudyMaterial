@@ -1,0 +1,62 @@
+APPLIED CRYPTOGRAPHY LABORATORY
+AIMS AND PROCEDURES
+
+PRACTICAL 1: MATHEMATICAL PRIMITIVES USED IN CRYPTOGRAPHY
+Aim: To implement modular arithmetic, the Euclidean algorithm, prime generation and multiplicative inverse computation.
+Procedure: Import mathematical functions; perform modular operations, calculate GCD, generate prime numbers and calculate a modular inverse.
+
+PRACTICAL 2: CAESAR CIPHER
+Aim: To implement Caesar cipher encryption, decryption and brute-force attack.
+Procedure: Read plaintext and key; encrypt and decrypt; test all 26 possible keys against the ciphertext.
+
+PRACTICAL 3: AFFINE CIPHER
+Aim: To implement Affine cipher encryption/decryption and perform frequency analysis.
+Procedure: Read plaintext and valid keys; encrypt and decrypt; count the frequency of letters in the ciphertext.
+
+PRACTICAL 4: SHAMIR'S (T,N) SECRET SHARING SCHEME
+Aim: To divide a secret into shares and reconstruct it using a threshold number of shares.
+Procedure: Read secret, threshold and share count; generate polynomial shares; reconstruct the secret using the threshold shares.
+
+PRACTICAL 5: AES-128 FILE ENCRYPTION
+Aim: To encrypt and decrypt text files using AES-128 and measure the execution times.
+Procedure: Read input.txt; generate a 128-bit key; encrypt and save the file; decrypt it; measure both operations.
+
+PRACTICAL 6: RSA CRYPTOSYSTEM
+Aim: To implement RSA using 1024-bit keys and measure key generation, encryption and decryption.
+Procedure: Generate RSA keys; encrypt a short message with the public key; decrypt it with the private key; record timings.
+
+PRACTICAL 7: DIFFIE-HELLMAN WITH AES-128
+Aim: To implement Diffie-Hellman key exchange and use the shared secret to derive an AES-128 session key.
+Procedure: Generate both users' private/public values; calculate the shared secret; derive an AES key; encrypt and decrypt a message.
+
+PRACTICAL 8: SHA-256 HASHING
+Aim: To generate SHA-256 hashes and demonstrate message integrity checking.
+Procedure: Hash an original message and a modified message; compare the resulting hash values.
+
+PRACTICAL 9: MESSAGE AUTHENTICATION CODE
+Aim: To generate a MAC with a shared secret and verify message authenticity and integrity.
+Procedure: Generate an HMAC for the sent message; calculate the received message's HMAC; compare both MAC values.
+
+PRACTICAL 10: RSA DIGITAL SIGNATURE
+Aim: To implement RSA digital signatures using SHA-256 and verify authenticity and integrity.
+Procedure: Generate an RSA key pair; hash and sign a message with the private key; verify the signature with the public key.
+
+PRACTICAL 11: IDENTITY-BASED ENCRYPTION
+Aim: To demonstrate an educational identity-associated encryption and decryption process.
+Procedure: Use an email identity and a master secret in the included simplified demonstration to derive a key, encrypt and decrypt a message.
+
+PRACTICAL 12: HOMOMORPHIC ENCRYPTION
+Aim: To demonstrate computation on encrypted data using a homomorphic encryption scheme.
+Procedure: Generate Paillier keys; encrypt two numbers; perform addition and scalar multiplication on ciphertexts; decrypt the results.
+
+PRACTICAL 13: RSA BLIND SIGNATURE
+Aim: To implement message blinding, blind signing and signature verification.
+Procedure: Hash a message; blind it with a random invertible factor; sign the blinded value; unblind and verify the signature.
+
+PRACTICAL 14: IMAGE STEGANOGRAPHY
+Aim: To hide and extract a secret message in an image and examine image steganography.
+Procedure: Load a PNG image; embed message bits in pixel LSBs; save the stego image; extract the message.
+
+PRACTICAL 15: IMAGE STEGANALYSIS
+Aim: To analyze two images for indicators of a hidden message.
+Procedure: Load clean and suspected images; calculate and compare simple LSB statistics.

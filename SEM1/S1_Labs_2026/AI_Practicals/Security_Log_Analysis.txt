@@ -1,0 +1,21 @@
+from collections import defaultdict
+from datetime import datetime, timedelta
+
+# Small demonstration of identifying repeated failures in a rolling time window.
+start = datetime(2026, 12, 22, 9, 0)
+events = [
+    ("alice", "success", 0), ("admin", "failed", 2), ("bob", "failed", 4),
+    ("admin", "failed", 7), ("admin", "failed", 11), ("alice", "failed", 20),
+    ("admin", "success", 25),
+]
+failures = defaultdict(list)
+for user, result, minutes in events:
+    when = start + timedelta(minutes=minutes)
+    if result == "failed":
+        failures[user].append(when)
+
+for user, times in failures.items():
+    recent = [t for t in times if times[-1] - t <= timedelta(minutes=15)]
+    print(f"{user}: {len(recent)} failed login(s) in the latest 15-minute window")
+    if len(recent) >= 3:
+        print("  Alert: investigate repeated failures")

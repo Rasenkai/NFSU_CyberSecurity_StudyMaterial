@@ -1,0 +1,21 @@
+from Crypto.PublicKey import RSA
+from Crypto.Cipher import PKCS1_OAEP
+from time import perf_counter
+
+start = perf_counter()
+key = RSA.generate(1024)
+key_time = perf_counter() - start
+message = b"Applied Cryptography RSA demonstration"
+
+start = perf_counter()
+ciphertext = PKCS1_OAEP.new(key.publickey()).encrypt(message)
+enc_time = perf_counter() - start
+start = perf_counter()
+plaintext = PKCS1_OAEP.new(key).decrypt(ciphertext)
+dec_time = perf_counter() - start
+
+print("Ciphertext:", ciphertext.hex())
+print("Recovered:", plaintext.decode())
+print("Key generation:", key_time)
+print("Encryption:", enc_time)
+print("Decryption:", dec_time)
