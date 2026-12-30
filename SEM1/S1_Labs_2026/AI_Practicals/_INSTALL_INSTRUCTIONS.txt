@@ -1,0 +1,29 @@
+AI Practicals — Installation Commands
+
+Run these commands in a terminal with Python installed.
+
+1. (Optional) Create and activate a virtual environment
+
+Windows PowerShell:
+  py -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+
+macOS/Linux:
+  python3 -m venv .venv
+  source .venv/bin/activate
+
+2. Upgrade pip and install the libraries used by the practicals
+
+Windows:
+  py -m pip install --upgrade pip
+  py -m pip install numpy pandas matplotlib scikit-learn torch transformers
+
+macOS/Linux:
+  python3 -m pip install --upgrade pip
+  python3 -m pip install numpy pandas matplotlib scikit-learn torch transformers
+
+Notes:
+- Python itself must be installed separately. Use Python 3.9 or newer.
+- PyTorch installation can vary by operating system and hardware. If the torch command fails, use the official selector at https://pytorch.org/get-started/locally/ to get the right command for your computer.
+- The transformer example downloads a model the first time it runs, so it needs an internet connection and several GB of free disk space.
+- The other practicals use small demonstration datasets included directly in their files.

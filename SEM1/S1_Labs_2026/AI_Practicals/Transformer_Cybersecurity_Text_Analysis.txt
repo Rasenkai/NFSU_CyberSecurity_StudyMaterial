@@ -1,0 +1,16 @@
+# Requires: pip install transformers torch
+from transformers import pipeline
+
+# Zero-shot classification assigns a security topic instead of sentiment.
+classifier = pipeline("zero-shot-classification", model="facebook/bart-large-mnli")
+messages = [
+    "Several users received a fake password reset email.",
+    "The endpoint detected an encrypted file transfer to an unknown host.",
+    "Routine maintenance completed without alerts.",
+]
+labels = ["phishing", "malware activity", "network intrusion", "benign update"]
+for message in messages:
+    result = classifier(message, candidate_labels=labels)
+    best = result["labels"][0]
+    score = result["scores"][0]
+    print(f"{best} ({score:.1%}): {message}")

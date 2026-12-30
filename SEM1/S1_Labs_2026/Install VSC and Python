@@ -1,0 +1,17 @@
+VS CODE + PYTHON INSTALLER (WINDOWS)
+
+Open PowerShell (not Command Prompt), paste this entire command and press Enter:
+
+winget install --id Python.Python.3.14 -e --accept-package-agreements --accept-source-agreements; winget install --id Microsoft.VisualStudioCode -e --accept-package-agreements --accept-source-agreements; winget install --id Git.Git -e --accept-package-agreements --accept-source-agreements;
+
+Then, after installation, close and reopen PowerShell and run:
+
+code --install-extension ms-python.python
+code --install-extension ms-python.vscode-pylance
+code --install-extension ms-python.debugpy
+code --install-extension eamodio.gitlens
+
+python -m pip install --upgrade pip
+python -m pip install numpy pandas matplotlib requests flask beautifulsoup4 jupyter scikit-learn sympy pycryptodome cryptography phe pillow
+
+If you encounter errors with sklearn, try rolling-back to an older version of python

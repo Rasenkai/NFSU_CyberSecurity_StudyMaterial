@@ -1,0 +1,33 @@
+from collections import Counter
+from math import gcd
+
+def encrypt(text, a, b):
+    if gcd(a, 26) != 1:
+        raise ValueError("a must be coprime with 26")
+    out = ""
+    for ch in text:
+        if ch.isalpha():
+            base = ord('A') if ch.isupper() else ord('a')
+            out += chr((a * (ord(ch) - base) + b) % 26 + base)
+        else:
+            out += ch
+    return out
+
+def decrypt(text, a, b):
+    inv = pow(a, -1, 26)
+    out = ""
+    for ch in text:
+        if ch.isalpha():
+            base = ord('A') if ch.isupper() else ord('a')
+            out += chr((inv * ((ord(ch) - base) - b) % 26) + base)
+        else:
+            out += ch
+    return out
+
+plain = input("Plaintext: ")
+a = int(input("Key a (coprime with 26): "))
+b = int(input("Key b: "))
+cipher = encrypt(plain, a, b)
+print("Ciphertext:", cipher)
+print("Decrypted:", decrypt(cipher, a, b))
+print("Frequencies:", dict(Counter(c.lower() for c in cipher if c.isalpha())))

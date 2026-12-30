@@ -1,0 +1,9 @@
+import hashlib
+
+message = input("Original message: ")
+modified = input("Modified message: ")
+h1 = hashlib.sha256(message.encode()).hexdigest()
+h2 = hashlib.sha256(modified.encode()).hexdigest()
+print("Original SHA-256:", h1)
+print("Modified SHA-256:", h2)
+print("Hashes match:", h1 == h2)

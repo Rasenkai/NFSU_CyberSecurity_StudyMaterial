@@ -1,0 +1,27 @@
+from Crypto.Cipher import AES
+from Crypto.Random import get_random_bytes
+from Crypto.Util.Padding import pad, unpad
+from time import perf_counter
+
+key = get_random_bytes(16)
+with open("input.txt", "rb") as f:
+    plain = f.read()
+
+cipher = AES.new(key, AES.MODE_CBC)
+start = perf_counter()
+encrypted = cipher.iv + cipher.encrypt(pad(plain, AES.block_size))
+enc_time = perf_counter() - start
+with open("encrypted.bin", "wb") as f:
+    f.write(encrypted)
+
+start = perf_counter()
+iv, data = encrypted[:16], encrypted[16:]
+recovered = unpad(AES.new(key, AES.MODE_CBC, iv).decrypt(data), AES.block_size)
+dec_time = perf_counter() - start
+with open("decrypted.txt", "wb") as f:
+    f.write(recovered)
+
+print("Encryption time:", enc_time, "seconds")
+print("Decryption time:", dec_time, "seconds")
+print("Successful:", recovered == plain)
+# Keep the generated key safe; it is required for decryption.

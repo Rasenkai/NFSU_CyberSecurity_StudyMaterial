@@ -1,0 +1,28 @@
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler, LabelEncoder
+from sklearn.feature_selection import SelectKBest, chi2
+from sklearn.model_selection import train_test_split
+
+records = pd.DataFrame({
+    "Protocol": ["TCP", "UDP", "TCP", "HTTP", "UDP", "HTTP", "TCP", "UDP"],
+    "Packets": [12, 25, 18, 42, 20, 37, 14, 31],
+    "Bytes": [800, 1500, 950, 2600, 1300, 2300, 900, 1800],
+    "Label": ["Normal", "Attack", "Normal", "Attack", "Normal", "Attack", "Normal", "Attack"],
+})
+y = LabelEncoder().fit_transform(records.pop("Label"))
+prep = ColumnTransformer([
+    ("protocol", OneHotEncoder(handle_unknown="ignore"), ["Protocol"]),
+    ("numeric", StandardScaler(), ["Packets", "Bytes"]),
+])
+# Fit transformations on training rows only to avoid leaking test information.
+X_train, X_test, y_train, y_test = train_test_split(records, y, test_size=0.25,
+                                                    stratify=y, random_state=5)
+train_features = prep.fit_transform(X_train)
+test_features = prep.transform(X_test)
+# Chi-square requires non-negative input, so select from the encoded protocol columns.
+protocol_train = prep.named_transformers_["protocol"].transform(X_train[["Protocol"]]).toarray()
+selector = SelectKBest(chi2, k=2).fit(protocol_train, y_train)
+print("Train/test shapes:", train_features.shape, test_features.shape)
+print("Selected protocol columns:", prep.named_transformers_["protocol"].get_feature_names_out()[selector.get_support()].tolist())
+print("Training labels:", pd.Series(y_train).value_counts().to_dict())

@@ -1,0 +1,16 @@
+from PIL import Image
+import numpy as np
+
+def lsb_stats(filename):
+    image = np.asarray(Image.open(filename).convert("RGB"))
+    lsb = image & 1
+    ones = float(lsb.mean())
+    transitions = float(np.mean(lsb[:, 1:, :] != lsb[:, :-1, :]))
+    return ones, transitions
+
+for filename in ("clean.png", "suspected.png"):
+    ones, transitions = lsb_stats(filename)
+    print(filename)
+    print("LSB proportion of ones:", round(ones, 4))
+    print("Horizontal LSB transition rate:", round(transitions, 4))
+# These simple statistics are indicators for classroom discussion, not proof of steganography.

@@ -1,0 +1,11 @@
+from sklearn.ensemble import RandomForestClassifier
+
+# Features: failed logins in 10 minutes, outbound MB in 10 minutes.
+activity = [[2, 8], [1, 12], [3, 5], [14, 240], [11, 190], [18, 310], [0, 4], [13, 220]]
+labels = [0, 0, 0, 1, 1, 1, 0, 1]  # 0=normal, 1=suspicious
+forest = RandomForestClassifier(n_estimators=80, max_depth=4, random_state=9)
+forest.fit(activity, labels)
+new_events = [[1, 7], [15, 260], [6, 80]]
+for features, prediction, confidence in zip(new_events, forest.predict(new_events), forest.predict_proba(new_events).max(axis=1)):
+    print(f"failed logins={features[0]}, outbound MB={features[1]} -> "
+          f"{'Suspicious' if prediction else 'Normal'} ({confidence:.0%} confidence)")

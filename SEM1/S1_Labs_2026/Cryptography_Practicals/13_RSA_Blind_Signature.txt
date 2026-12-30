@@ -1,0 +1,19 @@
+from Crypto.PublicKey import RSA
+from Crypto.Hash import SHA256
+from Crypto.Util.number import bytes_to_long, long_to_bytes
+from math import gcd
+import secrets
+
+key = RSA.generate(1024)
+n, e, d = key.n, key.e, key.d
+message = input("Message: ").encode()
+m = bytes_to_long(SHA256.new(message).digest()) % n
+while True:
+    r = secrets.randbelow(n - 3) + 2
+    if gcd(r, n) == 1:
+        break
+blinded = m * pow(r, e, n) % n
+blind_signature = pow(blinded, d, n)
+signature = blind_signature * pow(r, -1, n) % n
+print("Blind signature:", long_to_bytes(signature).hex())
+print("Verification:", "VALID" if pow(signature, e, n) == m else "INVALID")

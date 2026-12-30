@@ -1,0 +1,21 @@
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+urls = [
+    "portal.example.org", "docs.python.org", "shop.example.com", "news.example.net",
+    "account-check-login.invalid", "verify-wallet-security.invalid",
+    "free-reward-claim.invalid", "password-reset-confirm.invalid",
+    "status.example.org", "help.example.com", "secure-prize-now.invalid", "mail.example.net",
+]
+labels = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0]  # 0=legitimate, 1=phishing
+train_x, test_x, train_y, test_y = train_test_split(
+    urls, labels, test_size=0.33, stratify=labels, random_state=19
+)
+vectorizer = TfidfVectorizer(analyzer="char", ngram_range=(2, 5), sublinear_tf=True)
+train_matrix = vectorizer.fit_transform(train_x)
+test_matrix = vectorizer.transform(test_x)
+model = LogisticRegression(class_weight="balanced", random_state=19)
+model.fit(train_matrix, train_y)
+print(classification_report(test_y, model.predict(test_matrix), target_names=["Legitimate", "Phishing"]))

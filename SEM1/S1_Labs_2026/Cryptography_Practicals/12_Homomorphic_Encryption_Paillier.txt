@@ -1,0 +1,10 @@
+from phe import paillier
+
+public_key, private_key = paillier.generate_paillier_keypair()
+a = int(input("First number: "))
+b = int(input("Second number: "))
+ea, eb = public_key.encrypt(a), public_key.encrypt(b)
+encrypted_sum = ea + eb
+encrypted_product = ea * b
+print("Decrypted sum:", private_key.decrypt(encrypted_sum))
+print("Decrypted product:", private_key.decrypt(encrypted_product))

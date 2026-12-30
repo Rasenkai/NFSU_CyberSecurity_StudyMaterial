@@ -1,0 +1,13 @@
+from Crypto.PublicKey import RSA
+from Crypto.Signature import pkcs1_15
+from Crypto.Hash import SHA256
+
+key = RSA.generate(2048)
+message = input("Document/message: ").encode()
+signature = pkcs1_15.new(key).sign(SHA256.new(message))
+print("Signature:", signature.hex())
+try:
+    pkcs1_15.new(key.publickey()).verify(SHA256.new(message), signature)
+    print("Signature: VALID")
+except (ValueError, TypeError):
+    print("Signature: INVALID")

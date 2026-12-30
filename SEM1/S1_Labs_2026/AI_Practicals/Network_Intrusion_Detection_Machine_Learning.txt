@@ -1,0 +1,14 @@
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+# Features: inbound packets per minute and bytes per minute (toy data).
+X = [[8, 90], [14, 150], [11, 120], [75, 780], [88, 920], [63, 700],
+     [10, 110], [82, 860], [16, 175], [70, 810], [9, 100], [92, 980]]
+y = [0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.33, stratify=y, random_state=23
+)
+model = HistGradientBoostingClassifier(max_iter=60, max_leaf_nodes=5, random_state=23)
+model.fit(X_train, y_train)
+print(classification_report(y_test, model.predict(X_test), target_names=["Normal", "Intrusion"]))

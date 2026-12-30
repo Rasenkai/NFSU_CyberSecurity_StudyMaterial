@@ -1,0 +1,15 @@
+from sklearn.feature_extraction.text import CountVectorizer
+
+messages = [
+    "patch the server before the security review",
+    "security team blocked a suspicious login",
+    "the server backup completed successfully",
+    "review the login alert with the security team",
+]
+vectorizer = CountVectorizer(stop_words="the", binary=True)
+matrix = vectorizer.fit_transform(messages)
+
+print("Vocabulary:", vectorizer.get_feature_names_out().tolist())
+for message, row in zip(messages, matrix.toarray()):
+    present = [word for word, value in zip(vectorizer.get_feature_names_out(), row) if value]
+    print(f"{message!r} -> {present}")
